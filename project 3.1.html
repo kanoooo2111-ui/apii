@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <audio src="SpotiDown.App - Tujuh Belas - Tulus.mp3"></audio>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Website Kelas IX C</title>
+    <style>
+        /* Import Font Google */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Smooth scroll untuk navigasi */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #07dad6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigasi */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 4px 8px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1ed598;
+        }
+
+        /* Hero Section (Beranda) */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(52, 152, 219, 0.8)), url('https://source.unsplash.com/1600x900/?friends,school') center/cover;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 600px;
+        }
+
+        /* Container Konten (Dibuat Lebih Lebar) */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 15px; /* Padding lebih tipis agar lebih lebar di HP */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Struktur / Pengurus Kelas */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 220px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            background-color: #bdc3c7; 
+            object-fit: cover;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: #3498db;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+        }
+
+        /* Daftar Siswa 33 Orang (Grid Responsif) */
+        .siswa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .siswa-card {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 12px 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            word-break: break-word;
+        }
+
+        .siswa-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #1ed598, #2c3e50);
+            cursor: pointer;
+        }
+
+        /* Jadwal Pelajaran */
+        .jadwal-box {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .jadwal-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .jadwal-box li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1rem;
+        }
+
+        .jadwal-box li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* OTOMATISASI KHUSUS TAMPILAN HP (MOBILE OPTIMIZATION) */
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .container {
+                padding: 20px 10px; /* Sangat lebar di HP */
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 15px;
+            }
+
+            /* Kartu Pengurus 2 Kolom di HP */
+            .card {
+                width: calc(50% - 10px);
+                padding: 15px 10px;
+            }
+
+            .card img {
+                width: 75px;
+                height: 75px;
+            }
+
+            /* Kartu Siswa 2 Kolom Rapi di HP */
+            .siswa-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .siswa-card {
+                font-size: 0.8rem;
+                padding: 10px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>KELAS IX C</h1>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#pengurus">Pengurus</a>
+            <a href="#anggota">Anggota</a>
+            <a href="#jadwal">Jadwal</a>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+        <h2>Selamat Datang di Website IX C </h2>
+        <p>Kompak, Kreatif, dan Selalu Semangat. Ini adalah ruang digital tempat kami berbagi cerita, dan kenangan selama di kelas IX C.</p>
+    </section>
+
+    <div class="container">
+        <section id="tentang">
+            <h2 class="section-title">Tentang Kelas Kami</h2>
+            <p style="text-align: center; max-width: 800px; margin: auto; font-size: 1rem; color: #444;">
+                Kelas IX C adalah keluarga kedua bagi kami. Terdiri dari siswa-siswi yang memiliki berbagai macam bakat dan minat. Moto kami adalah "Belajar Bersama, Sukses Bersama!". Di sini kamu bisa melihat profil pengurus kelas, daftar anggota, dan jadwal pelajaran harian kami.
+            </p>
+        </section>
+
+        <br><hr style="border: 1px solid #ddd;"><br>
+
+        <section id="pengurus">
+            <h2 class="section-title">Pengurus Kelas 9C</h2>
+            <div class="cards">
+                <div class="card"
+                    data-fullname="Sri Wiyanti, S.Pd" 
+                     data-nickname="bu sri" 
+                     data-birthday="20 April 1980" 
+                     data-hobby="Membaca" 
+                     data-eskul="Pembina">
+                    <img src="SSG.jpeg" alt="Wali Kelas">
+                    <h3>Ibu SRI WIYANTI</h3>
+                    <p>Wali Kelas</p>
+                </div>
+                <div class="card"
+                  data-fullname="M. Sukarno Putra" 
+                  data-nickname="Karno" 
+                  data-birthday="21 April 2011 " 
+                  data-hobby="Baca buku" 
+                  data-eskul="Ansamble musik">
+                    <img src="SUKARNO.jpeg" alt="Ketua Kelas">
+                    <h3>M.SUKARNO PUTRA</h3>
+                    <p>Ketua Kelas</p>
+                </div>
+                <div class="card">
+                    <img src="vika.jpeg" alt="Wakil Ketua">
+                    <h3>AVIKA LAVINA H</h3>
+                    <p>Wakil Ketua</p>
+                </div>
+                <div class="card">
+                    <img src="SSG.jpeg" alt="Sekretaris 1">
+                    <h3>ILMIATUL MUFIDA</h3>
+                    <p>Sekretaris 1</p>
+                 </div>
+                <div class="card">
+                    <img src="khansabert enstain2.jpeg" alt="Sekretaris 2">
+                    <h3>KHANSA NASIFAH Q</h3>
+                    <p>Sekretaris 2</p>
+                </div>
+                <div class="card">
+                    <img src="gita2.jpeg" alt="Bendahara 1">
+                    <h3>GITA SINAMBELA</h3>
+                    <p>Bendahara 1</p>
+                </div>
+                <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>NURADELIA</h3>
+                    <p>Bendahara 2</p>
+                </div> 
+                 <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>NAYRA NAZWHA</h3>
+                    <p>Kebersihan 1</p>
+                </div>
+                 <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>RAYQAL ADITIYA P</h3>
+                    <p>Kebersihan 2</p>
+                 </div>
+                     <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>Anung zaki d.c</h3>
+                    <p>keamanan 1</p>
+                 </div>
+                    <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>AQUILA JENNIFER S</h3>
+                    <p>keamanan2</p>
+                </div>
+                 <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>M.dwinoor H</h3>
+                    <p>Keagamaan 1</p>
+                 </div>
+                  <div class="card">
+                    <img src="adel.jpeg" alt="Bendahara 2">
+                    <h3>Stefanny alexander P</h3>
+                    <p>Keagamaan 2</p>
+                </div>
+                
+                 
+        </section>
+
+        <br><hr style="border: 1px solid #ddd;"><br>
+
+        <section id="anggota">
+            <h2 class="section-title">Anggota Kelas 9C</h2>
+            <div class="siswa-grid">
+                <div class="siswa-card"
+                data-fullname="Nama Lengkap Anak Pertama" 
+                data-nickname="Panggilan" 
+                data-hobby="Bermain Futsal" 
+                data-eskul="Pramuka">👤 Nama Siswa 1</div>
+                <div class="siswa-card"
+                data-fullname="Nama Lengkap Anak Pertama" 
+                data-nickname="Panggilan" 
+                data-hobby="Bermain game"
+                data-eskul="Pramuka">👤 Nama Siswa 2</div>
+                <div class="siswa-card">👤 Nama Siswa 3</div>
+                <div class="siswa-card">👤 Nama Siswa 4</div>
+                <div class="siswa-card">👤 Nama Siswa 5</div>
+                <div class="siswa-card">👤 Nama Siswa 6</div>
+                <div class="siswa-card">👤 Nama Siswa 7</div>
+                <div class="siswa-card">👤 Nama Siswa 8</div>
+                <div class="siswa-card">👤 Nama Siswa 9</div>
+                <div class="siswa-card">👤 Nama Siswa 10</div>
+                <div class="siswa-card">👤 Nama Siswa 11</div>
+                <div class="siswa-card">👤 Nama Siswa 12</div>
+                <div class="siswa-card">👤 Nama Siswa 13</div>
+                <div class="siswa-card">👤 Nama Siswa 14</div>
+                <div class="siswa-card">👤 Nama Siswa 15</div>
+                <div class="siswa-card">👤 Nama Siswa 16</div>
+                <div class="siswa-card">👤 Nama Siswa 17</div>
+                <div class="siswa-card">👤 Nama Siswa 18</div>
+                <div class="siswa-card">👤 Nama Siswa 19</div>
+                <div class="siswa-card">👤 Nama Siswa 20</div>
+                <div class="siswa-card">👤 Nama Siswa 21</div>
+                <div class="siswa-card">👤 Nama Siswa 22</div>
+                <div class="siswa-card">👤 Nama Siswa 23</div>
+                <div class="siswa-card">👤 Nama Siswa 24</div>
+                <div class="siswa-card">👤 Nama Siswa 25</div>
+                <div class="siswa-card">👤 Nama Siswa 26</div>
+                <div class="siswa-card">👤 Nama Siswa 27</div>
+                <div class="siswa-card">👤 Nama Siswa 28</div>
+                <div class="siswa-card">👤 Nama Siswa 29</div>
+                <div class="siswa-card">👤 Nama Siswa 30</div>
+                <div class="siswa-card">👤 Nama Siswa 31</div>
+                <div class="siswa-card">👤 Nama Siswa 32</div>
+                <div class="siswa-card">👤 Nama Siswa 33</div>
+            </div>
+        </section>
+
+        <br><hr style="border: 1px solid #ddd;"><br>
+
+        <section id="jadwal">
+            <h2 class="section-title">Jadwal Pelajaran</h2>
+            <div class="jadwal-box">
+                <ul>
+                    <li><strong>Senin:</strong> Upacara, SBDP, IPS, IPA</li>
+                    <li><strong>Selasa:</strong> AGAMA, PPKN, IPA</li>
+                    <li><strong>Rabu:</strong> IPS, B ING, B INDO, TIK</li>
+                    <li><strong>Kamis:</strong> B ING, B INDO, MTK, PENJASKES</li>
+                    <li><strong>Jumat:</strong> MTK / B INDO</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
+
+<footer>
+        <p>&copy; 2026 Kelas 9C. Dibuat dengan semangat kekompakan.</p>
+    </footer>
+
+    <script>
+        let laguSudahDiputar = false;
+
+        window.addEventListener('scroll', function() {
+            // Mengambil elemen audio yang sudah ada di HTML
+            const audio = document.querySelector('audio');
+
+            // Cek apakah lagu belum diputar dan audio sedang berhenti
+            if (!laguSudahDiputar && audio.paused) {
+                audio.play().then(() => {
+                    // Jika berhasil diputar, ubah status agar tidak diputar ulang terus tiap scroll
+                    laguSudahDiputar = true; 
+                    console.log("Lagu berhasil diputar!");
+                }).catch((error) => {
+                    // Menangkap error jika browser memblokir autoplay
+                    console.log("Browser memblokir pemutaran otomatis. Pengguna harus klik halaman dulu.", error);
+                });
+            }
+        });
+        
+
+    </script>
+    <script src="main.js"></script>
+    <div class="modal-overlay" id="biodataModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h3 class="biodata-title">Biodata Profile</h3>
+        <ul class="biodata-list">
+            <li><strong>Nama Panjang:</strong> <span id="m-fullname"></span></li>
+            <li><strong>Nama Panggilan:</strong> <span id="m-nickname"></span></li>
+            <li><strong>Tanggal Lahir:</strong> <span id="m-birthday"></span></li>
+            <li><strong>Hobi:</strong> <span id="m-hobby"></span></li>
+            <li><strong>Ekskul:</strong> <span id="m-eskul"></span></li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

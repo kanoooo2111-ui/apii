@@ -1,0 +1,77 @@
+/* =========================================
+   CSS JUDUL KELAS SAYAP EMAS (GOLDEN WINGS)
+   ========================================= */
+.winged-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+/* Teks Judul KELAS EXC / IX C */
+.gold-text {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, #FFF099 0%, #F1C40F 35%, #D4AF37 60%, #996515 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(241, 196, 15, 0.4);
+    text-transform: uppercase;
+}
+
+/* Ikon Sayap Emas */
+.wing-icon {
+    width: 50px;
+    height: 50px;
+    filter: drop-shadow(0 0 8px rgba(241, 196, 15, 0.6));
+    animation: wingFloat 3s ease-in-out infinite alternate;
+}
+
+/* Sayap Kiri dan Kanan */
+.wing-left {
+    transform: scaleX(1); /* Posisi Normal */
+}
+
+.wing-right {
+    transform: scaleX(-1); /* Dicerminkan ke kanan */
+}
+
+/* Animasi Melayang dan Mengepak Halus */
+@keyframes wingFloat {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(-6px) rotate(4deg);
+    }
+}
+
+/* Menyesuaikan Kemiringan Sayap Kanan */
+.wing-right {
+    animation: wingFloatRight 3s ease-in-out infinite alternate;
+}
+
+@keyframes wingFloatRight {
+    0% {
+        transform: scaleX(-1) translateY(0px) rotate(0deg);
+    }
+    100% {
+        transform: scaleX(-1) translateY(-6px) rotate(4deg);
+    }
+}
+
+/* Tampilan Otomatis di HP */
+@media (max-width: 600px) {
+    .gold-text {
+        font-size: 1.5rem;
+    }
+    .wing-icon {
+        width: 35px;
+        height: 35px;
+    }
+    .winged-header {
+        gap: 8px;
+    }
+}
